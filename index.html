@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validar textos en lectura fácil</title>
+<meta name="description" content="Guía práctica para validar documentos en lectura fácil con personas, según la UNE 153101:2018 EX: marco normativo, criterios, protocolo de sesión y plantilla de registro. Creado por Jorge Rebate Serrano.">
+<meta name="author" content="Jorge Rebate Serrano">
+<meta property="og:title" content="Validar textos en lectura fácil">
+<meta property="og:description" content="Un texto solo es lectura fácil si lo han validado personas. Criterios, protocolo y plantilla para hacerlo bien.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Misma base visual que el Kit de investigación inclusiva: una columna tranquila, Open Sans, contraste AA en claro y oscuro */
+:root{
+  --bg:#F6F7F3; --surface:#FFFFFF; --tint:#F3F7EA; --fg:#18211B; --muted:#56615A; --line:#DFE3DA;
+  --heading:#003310; --action:#085420; --on-action:#FFFFFF; --mark:#C7EF4E; --on-mark:#003310; --focus:#085420;
+  --display:'Open Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --body:'Open Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111512; --surface:#1A201B; --tint:#1E271F; --fg:#E8ECE6; --muted:#A9B4AC; --line:#2F3A31;
+  --heading:#E8ECE6; --action:#C7EF4E; --on-action:#003310; --mark:#C7EF4E; --on-mark:#003310; --focus:#C7EF4E; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111512; --surface:#1A201B; --tint:#1E271F; --fg:#E8ECE6; --muted:#A9B4AC; --line:#2F3A31;
+  --heading:#E8ECE6; --action:#C7EF4E; --on-action:#003310; --mark:#C7EF4E; --on-mark:#003310; --focus:#C7EF4E; color-scheme:dark }
+:root[data-theme="light"]{color-scheme:light}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1rem;line-height:1.55}
+[hidden]{display:none!important}
+.wrap{max-width:46rem;margin:0 auto;padding-inline:1.25rem;padding-block:2.25rem 3rem;display:flex;flex-direction:column;gap:2.5rem}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:700;letter-spacing:-.015em;font-size:clamp(2.2rem,6vw,3rem);line-height:1.05;color:var(--heading);margin:.3rem 0 .6rem;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;letter-spacing:-.015em;font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.1;color:var(--heading);margin:0;text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--heading)}
+.lede{margin:0;color:var(--muted);max-width:60ch}
+p{margin:0}
+a{color:var(--action);font-weight:600;text-underline-offset:2px;text-decoration-thickness:1px}
+section{display:flex;flex-direction:column;gap:1rem;scroll-margin-top:1rem}
+section + section{border-top:1px solid var(--line);padding-top:2.25rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem 1rem;flex-wrap:wrap}
+
+/* Idea clave */
+.key{background:var(--tint);border:1px solid var(--line);border-left:6px solid var(--mark);border-radius:1rem;padding:1.1rem 1.25rem;font-size:1.08rem;font-weight:600;color:var(--heading)}
+
+/* Índice */
+.toc{border:1px solid var(--line);border-radius:1rem;background:var(--surface);padding:1rem 1.15rem}
+.toc h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.5rem}
+.toc ol{margin:0;padding-left:1.4rem;display:grid;gap:.2rem}
+
+/* Tablas */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
+.table-wrap:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+caption{text-align:left;padding:.9rem 1.15rem .2rem;font-weight:700;color:var(--heading)}
+th,td{text-align:left;vertical-align:top;padding:.75rem 1rem;border-top:1px solid var(--line)}
+thead th{border-top:none;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tbody th{color:var(--heading);font-weight:700;min-width:9rem}
+td{min-width:12rem}
+
+/* Listas numeradas tipo pieza */
+.pieces{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:1rem;background:var(--surface);counter-reset:p}
+.pieces li{display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .75rem;padding:1rem 1.15rem;border-top:1px solid var(--line);counter-increment:p}
+.pieces li:first-child{border-top:none}
+.pieces li::before{content:counter(p,decimal-leading-zero);grid-row:span 2;font-family:var(--display);font-size:1.3rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pieces h3{font-size:1rem}
+.pieces p{font-size:.93rem;color:var(--muted)}
+.pieces .loop{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--on-mark);background:var(--mark);padding:.1rem .5rem;border-radius:999px;margin-left:.4rem;vertical-align:.1em}
+
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem}
+.card{display:flex;flex-direction:column;gap:.4rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
+.card p{font-size:.93rem;color:var(--muted)}
+
+.mistakes{margin:0;padding:0;list-style:none;display:grid;gap:.6rem}
+.mistakes li{padding:1rem 1.15rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface);display:flex;flex-direction:column;gap:.3rem}
+.mistakes strong{color:var(--heading)}
+.mistakes p{font-size:.93rem;color:var(--muted)}
+
+.note{font-size:.92rem;color:var(--muted);max-width:62ch}
+
+/* Botones y descargas */
+button{font:inherit;cursor:pointer}
+.btn{font-weight:700;font-size:.95rem;border-radius:999px;padding:.6rem 1.15rem;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);min-height:2.75rem}
+.btn:hover{border-color:var(--action)}
+.btn-primary{background:var(--action);color:var(--on-action);border-color:var(--action)}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-quiet{border-color:transparent;background:transparent;color:var(--action);padding-inline:.6rem}
+.btn-quiet:hover{border-color:var(--line)}
+.copy-btn{display:inline-grid;justify-items:center;white-space:nowrap}
+.copy-btn>span{grid-area:1/1;visibility:hidden}
+.copy-btn[data-state="idle"] .s-idle,.copy-btn[data-state="copied"] .s-copied,.copy-btn[data-state="selected"] .s-selected{visibility:visible}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.dl{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
+.dl p{font-size:.92rem;color:var(--muted)}
+.dl .btn{align-self:flex-start;margin-top:.25rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;font-size:15px}
+
+.res ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
+.res li{padding:.85rem 1.15rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.2rem}
+.res li:first-child{border-top:none}
+.res a{font-weight:700}
+.res p{font-size:.9rem;color:var(--muted)}
+.fmt{font-weight:400;opacity:.85}
+
+/* Pie */
+footer{border-top:1px solid var(--line);padding-top:1.25rem;font-size:.9rem;color:var(--muted);display:flex;flex-direction:column;gap:.4rem}
+footer strong{color:var(--fg)}
+.partner{display:inline-grid;grid-template-columns:auto 1fr;align-items:center;gap:.75rem;text-decoration:none}
+.partner .name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.partner:hover .name{text-decoration-thickness:2px}
+.logos{display:inline-flex;align-items:center}
+.logos img{width:30px;height:30px;border-radius:50%;flex:none}
+.logos .cux{position:relative;z-index:1;padding:4px;background:var(--surface);border:1px solid var(--line);box-sizing:border-box}
+.logos .sr{margin-left:-9px}
+footer .promo{margin-bottom:.4rem}
+.logo-dark{display:none!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-light{display:none!important}:root:not([data-theme="light"]) .logo-dark{display:inline!important}}
+:root[data-theme="dark"] .logo-light{display:none!important}:root[data-theme="dark"] .logo-dark{display:inline!important}
+.social{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
+.social .name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.social:hover .name{text-decoration-thickness:2px}
+.social svg{width:20px;height:20px;flex:none}
+.li-box{fill:var(--action)} .li-in{fill:var(--on-action)}
+@media (forced-colors:active){.li-box{fill:LinkText}.li-in{fill:Canvas}}
+.mail{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.mail code{font-family:var(--body);color:var(--fg);user-select:all}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Interruptor de tema */
+.theme-switch{display:inline-flex;align-items:center;gap:.55rem;font:inherit;font-size:.9rem;font-weight:600;color:var(--fg);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:.35rem .9rem .35rem .5rem;min-height:2.75rem;cursor:pointer}
+.theme-switch:hover{border-color:var(--muted)}
+.theme-switch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.theme-switch .track{position:relative;flex:none;width:2.4rem;height:1.4rem;border-radius:999px;background:var(--surface);border:1.5px solid var(--muted);box-sizing:border-box;transition:background .2s,border-color .2s}
+.theme-switch .thumb{position:absolute;top:2px;left:2px;width:calc(1.4rem - 7px);height:calc(1.4rem - 7px);border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.theme-switch[aria-pressed="true"] .track{background:var(--action);border-color:var(--action)}
+.theme-switch[aria-pressed="true"] .thumb{transform:translateX(1rem);background:var(--on-action)}
+.theme-switch.no-anim .track,.theme-switch.no-anim .thumb{transition:none}
+@media (prefers-reduced-motion:reduce){.theme-switch .track,.theme-switch .thumb{transition:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+
+@media print{
+  .theme-switch,.toc,.downloads,footer .promo,.mail button{display:none!important}
+  body{background:#fff;color:#000}
+  .table-wrap{overflow:visible}
+  section{break-inside:avoid-page}
+}
+</style>
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <p class="eyebrow">Guía práctica · UNE 153101:2018 EX</p>
+      <button class="theme-switch no-anim" id="theme" type="button" aria-pressed="false"><span class="track" aria-hidden="true"><span class="thumb"></span></span>Modo oscuro</button>
+    </div>
+    <h1>Validar textos en lectura fácil</h1>
+    <p class="lede">Qué dice la norma, qué se revisa, cómo organizar una sesión con personas validadoras y una plantilla para registrarla. Para equipos que adaptan textos y quieren hacerlo bien.</p>
+  </header>
+
+  <main style="display:flex;flex-direction:column;gap:2.25rem">
+    <p class="key">Un texto solo es lectura fácil si lo han validado personas con dificultades de comprensión lectora. Cumplir las pautas de redacción sin validar no basta.</p>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">En esta guía</h2>
+      <ol>
+        <li><a href="#que-es">Qué es validar</a></li>
+        <li><a href="#normas">Marco normativo</a></li>
+        <li><a href="#criterios">Qué se revisa</a></li>
+        <li><a href="#protocolo">Cómo organizar la validación</a></li>
+        <li><a href="#plantilla">Plantilla de registro</a></li>
+        <li><a href="#errores">Errores frecuentes</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ol>
+    </nav>
+
+    <section aria-labelledby="que-es">
+      <h2 id="que-es">Qué es validar</h2>
+      <p>La UNE 153101:2018 EX define la lectura fácil como un método con tres partes: redacción, diseño y maquetación, y "validación de la comprensibilidad" (<a href="https://fundacionpilares.org/wp-content/uploads/2023/04/2023_acc_cog_03_lectura_facil.pdf">CEAPAT / Fundación Pilares</a>). Validar es comprobar con el público destinatario que entiende el documento, y cambiarlo hasta que lo entienda.</p>
+      <p>Se evalúa el texto, nunca a la persona: "no es un examen" (<a href="https://fundacionpilares.org/wp-content/uploads/2023/04/2023_acc_cog_03_lectura_facil.pdf">CEAPAT</a>). Si alguien no entiende algo, el problema está en el documento.</p>
+    </section>
+
+    <section aria-labelledby="normas">
+      <h2 id="normas">Marco normativo</h2>
+      <p>La norma de referencia en español es la UNE 153101:2018 EX. Las otras referencias la complementan, y el logotipo europeo no depende de UNE.</p>
+      <div class="table-wrap" role="region" aria-labelledby="t-normas" tabindex="0">
+        <table>
+          <caption id="t-normas" class="sr-only">Referencias normativas sobre lectura fácil</caption>
+          <thead><tr><th scope="col">Referencia</th><th scope="col">Qué es</th><th scope="col">Qué dice de la validación</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://www.en-standard.eu/une-153101-2018-ex-easy-to-read-guidelines-and-recommendations-for-the-elaboration-of-documents/">UNE 153101:2018 EX</a></th>
+              <td>"Lectura Fácil. Pautas y recomendaciones para la elaboración de documentos". Norma experimental publicada en mayo de 2018. Pautas de redacción, ortotipografía, vocabulario, estilo, diseño e imágenes (<a href="https://en.tienda.aenor.com/al-dia/noticias/une-153101-une-153102-lectura-facil">AENOR</a>).</td>
+              <td>Incluye la validación en su alcance, con ejemplos de actividades para comprobar la comprensión.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.en.une.org/la-asociacion/sala-de-informacion-une/noticias/guia-en-lectura-facil-une-153102-ex">UNE 153102:2018 EX</a></th>
+              <td>"Guía en Lectura Fácil para validadores de documentos". Aprobada el 26/12/2018 y escrita en lectura fácil.</td>
+              <td>Explica a las personas validadoras qué exige la 153101 y qué tienen que revisar. Es su material de formación.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.iso.org/standard/77178.html">ISO/IEC 23859:2023</a></th>
+              <td>Requisitos y recomendaciones para que un texto escrito sea fácil de leer y comprender en cualquier interfaz. No da pautas por idioma y cita la UNE 153101 como ejemplo para el español.</td>
+              <td>Define la evaluación como un proceso iterativo con expertos y, "most importantly", con usuarios finales (<a href="https://cdn.standards.iteh.ai/samples/77178/964eeb1767f544bcb0c5db3053397c2e/ISO-IEC-FDIS-23859-1.pdf">borrador FDIS</a>).</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://easy-to-read.inclusion-europe.eu/european-logo/">Logotipo europeo de lectura fácil</a></th>
+              <td>Logotipo de Inclusion Europe, de uso gratuito y sin registro. Exige seguir los estándares europeos "Información para todos".</td>
+              <td>Al menos 1 persona con discapacidad intelectual, hablante nativa del idioma, lee el texto y dice que lo entiende. Su nombre aparece en la publicación. Inclusion Europe puede retirar el permiso.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">La ISO 24495-1:2023 trata el lenguaje claro, que es un nivel distinto y no sustituye a la lectura fácil. Las normas EX son experimentales y están pensadas para revisarse: comprueba en el catálogo de UNE si hay una edición nueva.</p>
+    </section>
+
+    <section aria-labelledby="criterios">
+      <h2 id="criterios">Qué se revisa</h2>
+      <p>Las personas validadoras revisan el documento final, con su maquetación e imágenes, en cinco bloques. Los bloques siguen los apartados de pautas de la UNE 153101; las preguntas y señales son una síntesis de las guías que la aplican.</p>
+      <div class="table-wrap" role="region" aria-labelledby="t-criterios" tabindex="0">
+        <table>
+          <caption id="t-criterios" class="sr-only">Bloques que se revisan en la validación</caption>
+          <thead><tr><th scope="col">Bloque</th><th scope="col">Qué se pregunta en la sesión</th><th scope="col">Señal de que hay que reescribir</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Comprensión global</th><td>¿De qué trata el texto? ¿Qué tienes que hacer después de leerlo?</td><td>No saben explicar la idea principal con sus palabras.</td></tr>
+            <tr><th scope="row">Vocabulario</th><td>¿Hay palabras que no conoces? ¿Están bien explicadas las palabras difíciles?</td><td>Piden explicar una palabra o la entienden de otra forma.</td></tr>
+            <tr><th scope="row">Frases y orden</th><td>¿Esta frase se entiende a la primera? ¿El orden de las ideas tiene sentido?</td><td>Releen varias veces o se pierden en una frase larga.</td></tr>
+            <tr><th scope="row">Estructura y navegación</th><td>¿Encuentras la información que buscas? ¿Los títulos ayudan?</td><td>No localizan un dato concreto que se les pide.</td></tr>
+            <tr><th scope="row">Diseño e imágenes</th><td>¿La letra se lee bien? ¿Las imágenes ayudan a entender el texto?</td><td>Una imagen confunde, o el tamaño, el contraste o el espaciado dificultan la lectura.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Haz preguntas literales y abiertas, una cada vez, y evita las de sí o no (<a href="https://www.lu.lv/fileadmin/user_upload/LU.LV/Apaksvietnes/Projekti/perlsi/VALIDATION_OF_EASY_LANGUAGE_INFORMATION__QUALITY_INSURANCE_OF_THE_PROCESS_AND_THE_RESULT.pdf">Knapp, 2021</a>).</p>
+    </section>
+
+    <section aria-labelledby="protocolo">
+      <h2 id="protocolo">Cómo organizar la validación</h2>
+      <p>La validación es un ciclo: se valida, se reescribe y se vuelve a validar hasta que el grupo entiende el documento.</p>
+      <h3>Quién participa</h3>
+      <div class="roles">
+        <div class="card">
+          <h3>Personas validadoras</h3>
+          <p>Personas con dificultades de comprensión lectora del público destinatario. A menudo tienen discapacidad intelectual, pero el perfil depende de a quién va dirigido el documento. Las guías recomiendan de 3 a 5, que se conozcan y que hayan trabajado con la UNE 153102.</p>
+        </div>
+        <div class="card">
+          <h3>Persona dinamizadora</h3>
+          <p>Profesional formado en lectura fácil, con experiencia con el público destinatario. Organiza la sesión, prepara las actividades y recoge lo que no se entiende "sin influir en la opinión" del grupo (<a href="https://dincat.cat/wp-content/uploads/2023/03/Com-validar-un-text-adaptat-a-lectura-facil-_LF_definitiva-1.pdf">DINCAT</a>).</p>
+        </div>
+        <div class="card">
+          <h3>Persona adaptadora</h3>
+          <p>Redacta o adapta el texto y aplica los cambios. Puede ser la misma que dinamiza, aunque es mejor separar los papeles.</p>
+        </div>
+      </div>
+      <h3>Pasos</h3>
+      <ol class="pieces">
+        <li><h3>Preparar</h3><p>La persona dinamizadora lee el original y la versión adaptada, y define qué debe entender y hacer el lector al terminar.</p></li>
+        <li><h3>Formar el grupo</h3><p>Elegir de 3 a 5 personas validadoras del perfil destinatario.</p></li>
+        <li><h3>Maquetar</h3><p>Validar el documento con su diseño final o lo más parecido posible, en el formato real: papel, web o PDF.</p></li>
+        <li><h3>Hacer la sesión <span class="loop">Se repite</span></h3><p>Cada persona tiene su copia. Se lee en voz alta, se para en cada párrafo y se pregunta por palabras, explicaciones, orden de las frases, letra e imágenes. Como máximo 2 o 3 horas, con 30 minutos de descanso.</p></li>
+        <li><h3>Registrar <span class="loop">Se repite</span></h3><p>Anotar cada dificultad, dónde aparece, cuántas personas la tienen y qué propone el grupo.</p></li>
+        <li><h3>Reescribir y volver a validar <span class="loop">Se repite</span></h3><p>Aplicar los cambios y llevar el nuevo borrador a otra sesión, hasta que el grupo entienda el documento.</p></li>
+        <li><h3>Validar el diseño final</h3><p>Si la maquetación cambia después, revisarla otra vez. Knapp propone hacerlo con un grupo distinto, que no conozca el borrador.</p></li>
+        <li><h3>Cerrar y acreditar</h3><p>Indicar en los créditos que se ha seguido la UNE 153101:2018 EX y quién ha validado. Si se usa el logotipo europeo, añadir los nombres de las personas validadoras y el texto de crédito de Inclusion Europe.</p></li>
+      </ol>
+      <p class="note">El número de sesiones depende de la complejidad y la extensión del documento (<a href="https://fundacionpilares.org/wp-content/uploads/2023/04/2023_acc_cog_03_lectura_facil.pdf">CEAPAT</a>). Como referencia, un texto legal esloveno necesitó 4 sesiones de unos 90 minutos con 5 personas validadoras (<a href="https://www.lu.lv/fileadmin/user_upload/LU.LV/Apaksvietnes/Projekti/perlsi/VALIDATION_OF_EASY_LANGUAGE_INFORMATION__QUALITY_INSURANCE_OF_THE_PROCESS_AND_THE_RESULT.pdf">Knapp, 2021</a>).</p>
+    </section>
+
+    <section aria-labelledby="plantilla">
+      <h2 id="plantilla">Plantilla de registro</h2>
+      <p>Una fila por cada dificultad. Al final de la sesión, el grupo decide si entiende el documento completo.</p>
+      <p class="note">Documento · Versión o borrador · Fecha · Persona dinamizadora · Personas validadoras (número y perfil)</p>
+      <div class="table-wrap" role="region" aria-labelledby="t-plantilla" tabindex="0">
+        <table>
+          <caption id="t-plantilla" class="sr-only">Columnas de la plantilla de registro de sesión</caption>
+          <thead><tr><th scope="col">Página o párrafo</th><th scope="col">Bloque</th><th scope="col">Dificultad observada</th><th scope="col">Personas que la tienen</th><th scope="col">Propuesta del grupo</th><th scope="col">Cambio aplicado</th></tr></thead>
+          <tbody>
+            <tr><td>Pág. 2, párrafo 3</td><td>Vocabulario</td><td>No entienden "empadronamiento".</td><td>4 de 5</td><td>Explicarlo en una frase al lado.</td><td>Añadida la explicación.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">La fila es un ejemplo. Cierre de la sesión: ¿el grupo entiende el documento completo? Sí o no. Si es que no, fecha de la siguiente sesión.</p>
+      <div class="downloads">
+        <div class="dl">
+          <h3>Guía y plantilla en Word</h3>
+          <p>Toda la guía y la plantilla de registro lista para rellenar o adaptar a tu equipo. 38 KB.</p>
+          <a class="btn btn-primary" href="descargas/validacion-lectura-facil.docx" download="Validación de lectura fácil.docx">Descargar (Word)</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="errores">
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul class="mistakes">
+        <li><strong>Pensar que el logotipo europeo es de la UNE.</strong><p>Es de Inclusion Europe y pide al menos 1 persona con discapacidad intelectual que lea el texto. Un documento puede seguir la UNE sin llevar el logotipo, y al revés.</p></li>
+        <li><strong>Atribuir a la norma el mínimo de validadores.</strong><p>El mínimo de 3 personas y el papel de la persona dinamizadora vienen de guías que aplican la norma, como las de <a href="https://dincat.cat/wp-content/uploads/2023/03/Com-validar-un-text-adaptat-a-lectura-facil-_LF_definitiva-1.pdf">DINCAT</a> y <a href="https://fundacionpilares.org/wp-content/uploads/2023/04/2023_acc_cog_03_lectura_facil.pdf">CEAPAT</a>, no del texto de la UNE 153101.</p></li>
+        <li><strong>Validar solo con personas con discapacidad intelectual.</strong><p>La norma habla de personas con dificultades de comprensión lectora. El perfil sale del público destinatario del documento.</p></li>
+        <li><strong>Llamar lectura fácil a un texto sin validar.</strong><p>Un texto simplificado a mano o con inteligencia artificial que no se ha validado con personas no es lectura fácil ni puede llevar el logotipo europeo. Las herramientas ayudan a redactar; la validación la hacen personas.</p></li>
+        <li><strong>Validar un borrador sin maquetar.</strong><p>El diseño, la letra y las imágenes también se validan. Valida en el formato real y repite si la maquetación cambia.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="fuentes" class="res">
+      <h2 id="fuentes">Fuentes</h2>
+      <p class="note">El texto completo de la UNE 153101 es de pago. Los detalles del proceso proceden de guías que la aplican; si tienes la norma, contrástalos con ella.</p>
+      <ul>
+        <li><a href="https://en.tienda.aenor.com/al-dia/noticias/une-153101-une-153102-lectura-facil">AENOR: UNE 153101 y UNE 153102</a></li>
+        <li><a href="https://www.en.une.org/la-asociacion/sala-de-informacion-une/noticias/guia-en-lectura-facil-une-153102-ex">UNE: Guía en Lectura Fácil UNE 153102 EX</a></li>
+        <li><a href="https://accessibilitas.es/en/2019/12/une-1531022018-ex-easy-reading-guide-for-document-validators/">Accessibilitas: ficha de la UNE 153102</a></li>
+        <li><a href="https://www.en-standard.eu/une-153101-2018-ex-easy-to-read-guidelines-and-recommendations-for-the-elaboration-of-documents/">en-standard.eu: ficha de la UNE 153101</a></li>
+        <li><a href="https://fundacionpilares.org/wp-content/uploads/2023/04/2023_acc_cog_03_lectura_facil.pdf">CEAPAT / Fundación Pilares: Lectura fácil <span class="fmt">(PDF, 2023)</span></a></li>
+        <li><a href="https://dincat.cat/wp-content/uploads/2023/03/Com-validar-un-text-adaptat-a-lectura-facil-_LF_definitiva-1.pdf">DINCAT: Cómo validar un texto adaptado a lectura fácil <span class="fmt">(PDF, 2022)</span></a></li>
+        <li><a href="https://www.iso.org/standard/77178.html">ISO/IEC 23859:2023</a><p>Y su <a href="https://cdn.standards.iteh.ai/samples/77178/964eeb1767f544bcb0c5db3053397c2e/ISO-IEC-FDIS-23859-1.pdf">borrador FDIS <span class="fmt">(PDF)</span></a>.</p></li>
+        <li><a href="https://easy-to-read.inclusion-europe.eu/european-logo/">Inclusion Europe: logotipo europeo de lectura fácil</a></li>
+        <li><a href="https://www.lu.lv/fileadmin/user_upload/LU.LV/Apaksvietnes/Projekti/perlsi/VALIDATION_OF_EASY_LANGUAGE_INFORMATION__QUALITY_INSURANCE_OF_THE_PROCESS_AND_THE_RESULT.pdf">Knapp (2021): Validation of Easy Language Information <span class="fmt">(PDF, en inglés)</span></a></li>
+        <li><a href="https://accessibilitas.es/wp-content/uploads/2026/01/LB-COMPLETO-DEFINITIVO-16.01.26-1.pdf">Lectura fácil y web comprensible: un libro blanco en el marco del nuevo reglamento <span class="fmt">(PDF)</span></a><p>María Xesús Bello Rivas y Óscar García Muñoz. Universidad Nebrija, 2026.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="promo"><a class="partner" href="https://www.shiftr.pro/" target="_blank" rel="noopener"><span class="logos" aria-hidden="true"><img class="cux logo-light" src="assets/centaurux.png" alt="" width="30" height="30"><img class="cux logo-dark" src="assets/centaurux-blanco.png" alt="" width="30" height="30"><img class="sr" src="assets/shiftr.png" alt="" width="30" height="30"></span><span class="name">Ponte al día con la IA en UX, a tu ritmo y sin FOMO, en Shift+R y CentaurUX<span class="sr-only"> (se abre en otra pestaña)</span></span></a></p>
+    <p>Creado por <strong>Jorge Rebate Serrano</strong> · Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener license">CC BY 4.0</a>: puedes usarlo y adaptarlo citando la autoría.</p>
+    <p class="mail">Correo: <code id="mail">jrebateserrano@gmail.com</code> <button class="btn btn-quiet copy-btn" id="copy" type="button" data-state="idle"><span class="s-idle">Copiar correo</span><span class="s-copied">Copiado</span><span class="s-selected">Seleccionado</span></button></p>
+    <p><a class="social" href="https://www.linkedin.com/in/jrebateserrano/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="li-box" d="M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/><path class="li-in" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.892v6.249zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg><span class="name">Jorge Rebate Serrano</span><span class="sr-only"> en LinkedIn (se abre en otra pestaña)</span></a></p>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+$('copy').addEventListener('click', async ()=>{
+  const t = $('mail').textContent;
+  try{ await navigator.clipboard.writeText(t); $('copy').dataset.state='copied'; $('live').textContent='Correo copiado'; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($('mail')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $('copy').dataset.state='selected'; }
+  setTimeout(()=>{$('copy').dataset.state='idle'},2000);
+});
+// Modo claro / oscuro
+(function(){
+  const root=document.documentElement, btn=$("theme"), mq=matchMedia("(prefers-color-scheme: dark)");
+  const isDark=()=>root.dataset.theme? root.dataset.theme==="dark" : mq.matches;
+  const sync=()=>btn.setAttribute("aria-pressed", String(isDark()));
+  btn.addEventListener("click",()=>{ const t=isDark()?"light":"dark"; root.dataset.theme=t; try{localStorage.setItem("tema",t)}catch(e){} sync(); });
+  mq.addEventListener("change",sync); sync();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>btn.classList.remove("no-anim")));
+})();
+</script>
+</body>
+</html>
